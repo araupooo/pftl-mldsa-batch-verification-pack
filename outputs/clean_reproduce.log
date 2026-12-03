@@ -1,0 +1,60 @@
+=== clean_reproduce.sh: fresh-temp-copy reproducibility proof ===
+pack: . (relative path; absolute paths are never printed)
+temp copy: <mktemp dir>/pack
+
+--- 1. copy pack to temp dir (COMMITTED snapshot) ---
+With a .git present the copy comes from git archive HEAD,
+never from the working tree (see the header note): the
+workflow runs the pipeline in place first, so the working
+tree may already hold fresh timings. Without .git the
+working tree IS the snapshot, so cp -r is correct.
+copied (no .git; working tree is the snapshot)
+
+--- 1b. verify the COMMITTED manifests before any regeneration ---
+The copied manifests must match the copied files as committed;
+a mismatch here means the committed state itself is inconsistent,
+and no regeneration may paper over it.
+committed manifests verify (before regeneration)
+--- 1c. check the COMMITTED narrative and claim pointers ---
+Reports must match the COMMITTED timings (the snapshot), and
+every claim-index output pointer must resolve. Checked here,
+before regeneration; the pipeline's own run_all.sh checks
+the regenerated pair again in phase 3.
+committed claim-index pointers resolve
+committed narrative matches committed timings
+
+--- 2. wipe generated outputs in the temp copy ---
+wiped outputs/*, SHA256SUMS, MANIFESTS.md
+
+--- 3. re-run the whole pipeline in the temp copy ---
+run_all.sh in temp copy: exit 0
+
+--- 4. byte-compare DETERMINISTIC regenerated files ---
+IDENTICAL outputs/results.json
+  SHA-256: 66af9dce36fd395ea2c670ea08cefe5b9f52b1cd7afd4e21fe223912cdb3bcf2
+IDENTICAL outputs/sizes_table.txt
+  SHA-256: b9b91a247f239e9697612e8964e017d9085d144ac47a5158d396619af10b7a7e
+IDENTICAL outputs/kat_selftest.log
+  SHA-256: 70c0fd69037214b1b7c53d8dff64ad203ede74ed56aed7ea5bc40007ac651c97
+
+--- 4b. structural check of TIMING artifacts (not byte-compared) ---
+timings.json structure identical: 45 timed operations, same rep counts, all samples numeric and positive, rankings agree (slowest block_2000_87_sequential, fastest adv_malformed_65)
+timing structure check passed
+regenerated logs contain the passing RESULT lines
+
+--- 5. regenerate the manifests in the temp copy and diff ---
+(The snapshot manifest is NOT diffed: fresh wall clocks
+legitimately change its hashes — it also pins the
+sync-managed narrative files, which scripts/sync_narrative.py
+rewrote for the fresh timings. Only the deterministic
+manifests are byte-compared.)
+IDENTICAL SHA256SUMS (root manifest)
+IDENTICAL outputs/SHA256SUMS (per-outputs manifest)
+
+--- 6. manifest check WITH a .git present (carry-forward fix) ---
+temp copy is now a git checkout (.git present, committed)
+IDENTICAL SHA256SUMS with .git present (no .git entries leaked)
+no .git paths in regenerated manifest
+verify_digests.sh passes in the git checkout
+
+=== clean_reproduce.sh: REPRODUCIBLE — deterministic outputs byte-identical, timing structure identical ===

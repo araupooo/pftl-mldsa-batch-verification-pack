@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ML-DSA Batch-Verification Evidence Pack</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.5em; }
+table { border-collapse: collapse; margin: 1em 0; }
+td, th { border: 1px solid #ccc; padding: 0.3em 0.6em; text-align: right; }
+td:first-child, th:first-child { text-align: left; }
+.warn { background: #fff8e1; border-left: 4px solid #f9a825; padding: 0.6em 1em; }
+code { background: #f2f2f2; padding: 0 0.3em; }
+</style>
+</head>
+<body>
+<h1>ML-DSA Batch-Verification Evidence Pack</h1>
+<p>Can a validator verify blocks of 100, 500, 1,000, and 2,000
+ML-DSA-44/65/87 signatures within its block-time budget?
+<strong>Yes — sequentially, with room to spare, at published
+production speeds.</strong> Worst case, 2,000 ML-DSA-87 signatures
+take 332.00 ms sequentially against even a 1 s assumed interval;
+batching cuts it to 129.21 ms (a modelled cross-source projection,
+not a measurement). Batching is an optimisation, not a
+necessity.</p>
+
+<div class="warn"><strong>Headline finding: no published
+random-linear-combination (RLC) batch construction for ML-DSA was
+found in the documented search.</strong>
+The only published construction is Türe &amp; Cenk (ePrint
+2024/1397), same-signer only. No RLC verifier is implemented or
+presented as established in this pack.</div>
+
+<p class="warn"><strong>Toy-model honesty note:</strong> all wall-clock
+figures here are toy-model local timings (pure-Python structural
+toy model), NOT production verification latency. Production figures
+are cited from the literature and labelled as such.</p>
+
+<h2>Findings</h2>
+<ul>
+<li>Signature sizes (FIPS 204 Table 2): ML-DSA-44 2,420 bytes,
+ML-DSA-65 3,309 bytes, ML-DSA-87 4,627 bytes. 2,000 ML-DSA-87
+signatures are 9,254,000 bytes per block — under the modelled
+assumptions, bandwidth and storage are hypothesised to dominate the migration cost,
+not verify CPU (hypothesis only — no network/storage budget was measured).</li>
+<li>Published verify times: ML-DSA-44 28.03 µs, ML-DSA-65 47.43 µs
+(Karatay 2026, liboqs, Intel i7-1165G7); ML-DSA-87 166 µs (Qanum,
+liboqs, aarch64). Do not average across hardware.</li>
+<li>Türe–Cenk same-signer batching saves 26–47% of toy-model work units versus sequential; cached-A alone saves 32% at ML-DSA-65 x2,000. The batch benefit scales with the same-signer share:
+1,000 ML-DSA-65 signatures take 47.43 ms at 0% same-signer share
+and 20.58 ms at 100% (modelled).</li>
+<li>Poisoned batch worst case (batch + full sequential fallback):
+461.21 ms for 2,000 ML-DSA-87 signatures — still inside 1 s, but
+worse than never batching. The fallback identifies the bad
+signature at index 500 and accepts the other 999 of 1,000.</li>
+<li>Over-norm and wrong-length malformed inputs are cheaper than
+valid ones: they reject at the pre-checks before any ExpandA work.
+Maximum-hint and maximum-valid-norm signatures still verify — they
+are the valid worst case.</li>
+<li>Back-to-back blocks: 10 consecutive blocks of 2,000 ML-DSA-65
+signatures take 948.60 ms sequentially against a 10 s budget at
+1 s intervals. No backlog accumulates.</li>
+<li>postfiatl1v2 has no fixed block interval (heartbeat default
+300 s; view timer 30 s doubling to 300 s), so all budgets use
+assumed 1 s / 3 s / 5 s intervals. Heartbeat default and view timer
+are source defaults from the pinned commit; the heartbeat block and
+the block clock apply only where the genesis sets their activation
+heights, and the live devnet release differs from main since #374.
+Consensus signatures are 11 per block in the core case (optional
+timeout/attendance votes add more) — the volume case is transaction signatures.</li>
+</ul>
+
+<h2>Toy-model timings (NOT production latency)</h2>
+<p>Fastest toy-model operation is adv_malformed_65
+(0.001488 ms) — a malformed signature rejected at the
+norm pre-check. Slowest toy-model operation is block_2000_87_sequential
+(580.5 ms) — 2,000 sequential ML-DSA-87 verifies.
+See <code>reports/benchmarks.md</code> for the full per-operation
+table (45 operations, medians with p95 and max).</p>
+
+<h2>Claims</h2>
+<p>34 claims in <code>reports/claim-index.md</code> (C01–C34):
+MEASURED, COMPUTED-FROM-PUBLISHED, SECONDARY, and 4 UNTESTABLE
+(C30, C32, C33, C34) — production crate latency, transactions per
+block and same-signer share, a production variance study, and
+Falcon batching.</p>
+
+<h2>Reproduce</h2>
+<pre>bash scripts/run_all.sh
+bash scripts/clean_reproduce.sh</pre>
+<p>run_all.sh runs the whole pipeline end to end, including
+re-syncing the reports to the fresh run's timings and checking the
+narrative against the fresh outputs. Python 3.12, stdlib only. See
+<code>README.md</code>, <code>CITATIONS.md</code>, and
+<code>MANIFESTS.md</code>.</p>
+</body>
+</html>

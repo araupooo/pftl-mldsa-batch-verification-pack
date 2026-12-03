@@ -1,0 +1,280 @@
+=== mldsa batch-verification benchmark ===
+python: 3.12.3
+
+--- 1. compute tables from published parameters ---
+wrote results.json, sizes_table.txt
+
+--- 2. run toy-model demos (deterministic outcomes) ---
+ML-DSA-44 tamper: valid=True msg=False key=False challenge=False norm=False hint=False
+ML-DSA-44 poisoned fallback: bad=[500] accepted=999/1000 fallback_used=True
+ML-DSA-65 tamper: valid=True msg=False key=False challenge=False norm=False hint=False
+ML-DSA-65 poisoned fallback: bad=[500] accepted=999/1000 fallback_used=True
+ML-DSA-87 tamper: valid=True msg=False key=False challenge=False norm=False hint=False
+ML-DSA-87 poisoned fallback: bad=[500] accepted=999/1000 fallback_used=True
+mixed-signer batch raises: True
+RLC verifier absent: True
+
+--- 3. measure toy-model timings (wall clock, snapshot only) ---
+verify_single_44_cold: median 0.083 ms (reps 200)
+verify_single_44_cached: median 0.084 ms (reps 200)
+verify_single_65_cold: median 0.108 ms (reps 200)
+verify_single_65_cached: median 0.058 ms (reps 200)
+verify_single_87_cold: median 0.186 ms (reps 200)
+verify_single_87_cached: median 0.092 ms (reps 200)
+block_100_44_sequential: median 9.067 ms (reps 3)
+block_100_44_cached_a: median 6.254 ms (reps 3)
+block_100_44_batch: median 7.655 ms (reps 3)
+block_500_44_sequential: median 77.035 ms (reps 3)
+block_500_44_cached_a: median 55.554 ms (reps 3)
+block_500_44_batch: median 28.230 ms (reps 3)
+block_1000_44_sequential: median 125.584 ms (reps 3)
+block_1000_44_cached_a: median 97.569 ms (reps 3)
+block_1000_44_batch: median 84.338 ms (reps 3)
+block_2000_44_sequential: median 271.566 ms (reps 3)
+block_2000_44_cached_a: median 191.424 ms (reps 3)
+block_2000_44_batch: median 186.057 ms (reps 3)
+block_100_65_sequential: median 13.331 ms (reps 3)
+block_100_65_cached_a: median 8.246 ms (reps 3)
+block_100_65_batch: median 5.608 ms (reps 3)
+block_500_65_sequential: median 93.684 ms (reps 3)
+block_500_65_cached_a: median 59.215 ms (reps 3)
+block_500_65_batch: median 31.297 ms (reps 3)
+block_1000_65_sequential: median 164.918 ms (reps 3)
+block_1000_65_cached_a: median 89.945 ms (reps 3)
+block_1000_65_batch: median 81.210 ms (reps 3)
+block_2000_65_sequential: median 331.734 ms (reps 3)
+block_2000_65_cached_a: median 178.594 ms (reps 3)
+block_2000_65_batch: median 166.542 ms (reps 3)
+block_100_87_sequential: median 21.896 ms (reps 3)
+block_100_87_cached_a: median 9.702 ms (reps 3)
+block_100_87_batch: median 8.243 ms (reps 3)
+block_500_87_sequential: median 172.307 ms (reps 3)
+block_500_87_cached_a: median 78.911 ms (reps 3)
+block_500_87_batch: median 40.029 ms (reps 3)
+block_1000_87_sequential: median 292.568 ms (reps 3)
+block_1000_87_cached_a: median 152.946 ms (reps 3)
+block_1000_87_batch: median 106.886 ms (reps 3)
+block_2000_87_sequential: median 580.529 ms (reps 3)
+block_2000_87_cached_a: median 297.121 ms (reps 3)
+block_2000_87_batch: median 224.148 ms (reps 3)
+adv_max_hint_65: median 0.137 ms (reps 20)
+adv_malformed_65: median 0.001 ms (reps 20)
+adv_poisoned_fallback_1000_65: median 237.504 ms (reps 3)
+wrote timings.json, provenance.json
+
+--- parameter-table checks ---
+  PASS tables/ml-dsa-44-sizes — pk 1312 sk 2560 sig 2420
+  PASS tables/ml-dsa-65-sizes — pk 1952 sk 4032 sig 3309
+  PASS tables/ml-dsa-87-sizes — pk 2592 sk 4896 sig 4627
+  PASS tables/ml-dsa-44-params — (k,l)=(4,4) tau=39 omega=80
+  PASS tables/ml-dsa-65-params — (k,l)=(6,5) tau=49 omega=55
+  PASS tables/ml-dsa-87-params — (k,l)=(8,7) tau=60 omega=75
+  PASS tables/q-8380417
+  PASS tables/n-256
+  PASS tables/karatay-44-verify
+  PASS tables/karatay-65-verify
+  PASS tables/qanum-87-verify
+  PASS tables/ture-cenk-arith-by-level — arith by level 28.13/33.33/31.25% at batch numbers 4/5/4
+  PASS tables/ture-cenk-cycle-by-level — cycle by level 49.88/56.60/61.08%
+  PASS tables/ture-cenk-arith-min
+  PASS tables/ture-cenk-cycle-min
+  PASS tables/ture-cenk-arith-range
+  PASS tables/ture-cenk-cycle-range
+  PASS tables/ed25519-batch-2-4x
+  PASS tables/block-sizes-100-500-1000-2000
+  PASS tables/assumed-intervals-1-3-5
+  PASS tables/validators-6-quorum-5
+  PASS tables/pftl1v2-commit-ee0d559
+  PASS tables/fips204-crate-0-4-6
+  PASS tables/params-count-3
+  PASS tables/timing-label-source
+
+--- cross-checks against results.json ---
+  PASS xcheck/sig-ML-DSA-44 — recorded {'pk_bytes': 1312, 'sk_bytes': 2560, 'sig_bytes': 2420, 'k': 4, 'l': 4, 'tau': 39, 'omega': 80, 'gamma1': 131072, 'category': 2}
+  PASS xcheck/sig-ML-DSA-65 — recorded {'pk_bytes': 1952, 'sk_bytes': 4032, 'sig_bytes': 3309, 'k': 6, 'l': 5, 'tau': 49, 'omega': 55, 'gamma1': 524288, 'category': 3}
+  PASS xcheck/sig-ML-DSA-87 — recorded {'pk_bytes': 2592, 'sk_bytes': 4896, 'sig_bytes': 4627, 'k': 8, 'l': 7, 'tau': 60, 'omega': 75, 'gamma1': 524288, 'category': 5}
+  PASS xcheck/opcount-ML-DSA-44-100-sequential — recorded total 7700 vs 7700
+  PASS xcheck/opcount-ML-DSA-44-100-cached_a — recorded total 6116 vs 6116
+  PASS xcheck/opcount-ML-DSA-44-100-batch — recorded total 5666 vs 5666
+  PASS xcheck/opcount-ML-DSA-44-500-sequential — recorded total 38500 vs 38500
+  PASS xcheck/opcount-ML-DSA-44-500-cached_a — recorded total 30516 vs 30516
+  PASS xcheck/opcount-ML-DSA-44-500-batch — recorded total 28266 vs 28266
+  PASS xcheck/opcount-ML-DSA-44-1000-sequential — recorded total 77000 vs 77000
+  PASS xcheck/opcount-ML-DSA-44-1000-cached_a — recorded total 61016 vs 61016
+  PASS xcheck/opcount-ML-DSA-44-1000-batch — recorded total 56516 vs 56516
+  PASS xcheck/opcount-ML-DSA-44-2000-sequential — recorded total 154000 vs 154000
+  PASS xcheck/opcount-ML-DSA-44-2000-cached_a — recorded total 122016 vs 122016
+  PASS xcheck/opcount-ML-DSA-44-2000-batch — recorded total 113015 vs 113015
+  PASS xcheck/opcount-ML-DSA-65-100-sequential — recorded total 9300 vs 9300
+  PASS xcheck/opcount-ML-DSA-65-100-cached_a — recorded total 6330 vs 6330
+  PASS xcheck/opcount-ML-DSA-65-100-batch — recorded total 5331 vs 5331
+  PASS xcheck/opcount-ML-DSA-65-500-sequential — recorded total 46500 vs 46500
+  PASS xcheck/opcount-ML-DSA-65-500-cached_a — recorded total 31530 vs 31530
+  PASS xcheck/opcount-ML-DSA-65-500-batch — recorded total 26531 vs 26531
+  PASS xcheck/opcount-ML-DSA-65-1000-sequential — recorded total 93000 vs 93000
+  PASS xcheck/opcount-ML-DSA-65-1000-cached_a — recorded total 63030 vs 63030
+  PASS xcheck/opcount-ML-DSA-65-1000-batch — recorded total 53032 vs 53032
+  PASS xcheck/opcount-ML-DSA-65-2000-sequential — recorded total 186000 vs 186000
+  PASS xcheck/opcount-ML-DSA-65-2000-cached_a — recorded total 126030 vs 126030
+  PASS xcheck/opcount-ML-DSA-65-2000-batch — recorded total 106033 vs 106033
+  PASS xcheck/opcount-ML-DSA-87-100-sequential — recorded total 15700 vs 15700
+  PASS xcheck/opcount-ML-DSA-87-100-cached_a — recorded total 10156 vs 10156
+  PASS xcheck/opcount-ML-DSA-87-100-batch — recorded total 8406 vs 8406
+  PASS xcheck/opcount-ML-DSA-87-500-sequential — recorded total 78500 vs 78500
+  PASS xcheck/opcount-ML-DSA-87-500-cached_a — recorded total 50556 vs 50556
+  PASS xcheck/opcount-ML-DSA-87-500-batch — recorded total 41806 vs 41806
+  PASS xcheck/opcount-ML-DSA-87-1000-sequential — recorded total 157000 vs 157000
+  PASS xcheck/opcount-ML-DSA-87-1000-cached_a — recorded total 101056 vs 101056
+  PASS xcheck/opcount-ML-DSA-87-1000-batch — recorded total 83556 vs 83556
+  PASS xcheck/opcount-ML-DSA-87-2000-sequential — recorded total 314000 vs 314000
+  PASS xcheck/opcount-ML-DSA-87-2000-cached_a — recorded total 202056 vs 202056
+  PASS xcheck/opcount-ML-DSA-87-2000-batch — recorded total 167056 vs 167056
+  PASS xcheck/blockbytes-ML-DSA-44-100 — recorded 242000 vs 242000
+  PASS xcheck/blockbytes-ML-DSA-44-500 — recorded 1210000 vs 1210000
+  PASS xcheck/blockbytes-ML-DSA-44-1000 — recorded 2420000 vs 2420000
+  PASS xcheck/blockbytes-ML-DSA-44-2000 — recorded 4840000 vs 4840000
+  PASS xcheck/blockbytes-ML-DSA-65-100 — recorded 330900 vs 330900
+  PASS xcheck/blockbytes-ML-DSA-65-500 — recorded 1654500 vs 1654500
+  PASS xcheck/blockbytes-ML-DSA-65-1000 — recorded 3309000 vs 3309000
+  PASS xcheck/blockbytes-ML-DSA-65-2000 — recorded 6618000 vs 6618000
+  PASS xcheck/blockbytes-ML-DSA-87-100 — recorded 462700 vs 462700
+  PASS xcheck/blockbytes-ML-DSA-87-500 — recorded 2313500 vs 2313500
+  PASS xcheck/blockbytes-ML-DSA-87-1000 — recorded 4627000 vs 4627000
+  PASS xcheck/blockbytes-ML-DSA-87-2000 — recorded 9254000 vs 9254000
+  PASS xcheck/budget-ML-DSA-44-100-1s — seq 2.80 batch 1.40
+  PASS xcheck/budget-ML-DSA-44-100-3s — seq 2.80 batch 1.40
+  PASS xcheck/budget-ML-DSA-44-100-5s — seq 2.80 batch 1.40
+  PASS xcheck/budget-ML-DSA-44-500-1s — seq 14.02 batch 7.02
+  PASS xcheck/budget-ML-DSA-44-500-3s — seq 14.02 batch 7.02
+  PASS xcheck/budget-ML-DSA-44-500-5s — seq 14.02 batch 7.02
+  PASS xcheck/budget-ML-DSA-44-1000-1s — seq 28.03 batch 14.05
+  PASS xcheck/budget-ML-DSA-44-1000-3s — seq 28.03 batch 14.05
+  PASS xcheck/budget-ML-DSA-44-1000-5s — seq 28.03 batch 14.05
+  PASS xcheck/budget-ML-DSA-44-2000-1s — seq 56.06 batch 28.10
+  PASS xcheck/budget-ML-DSA-44-2000-3s — seq 56.06 batch 28.10
+  PASS xcheck/budget-ML-DSA-44-2000-5s — seq 56.06 batch 28.10
+  PASS xcheck/budget-ML-DSA-65-100-1s — seq 4.74 batch 2.06
+  PASS xcheck/budget-ML-DSA-65-100-3s — seq 4.74 batch 2.06
+  PASS xcheck/budget-ML-DSA-65-100-5s — seq 4.74 batch 2.06
+  PASS xcheck/budget-ML-DSA-65-500-1s — seq 23.71 batch 10.29
+  PASS xcheck/budget-ML-DSA-65-500-3s — seq 23.71 batch 10.29
+  PASS xcheck/budget-ML-DSA-65-500-5s — seq 23.71 batch 10.29
+  PASS xcheck/budget-ML-DSA-65-1000-1s — seq 47.43 batch 20.58
+  PASS xcheck/budget-ML-DSA-65-1000-3s — seq 47.43 batch 20.58
+  PASS xcheck/budget-ML-DSA-65-1000-5s — seq 47.43 batch 20.58
+  PASS xcheck/budget-ML-DSA-65-2000-1s — seq 94.86 batch 41.17
+  PASS xcheck/budget-ML-DSA-65-2000-3s — seq 94.86 batch 41.17
+  PASS xcheck/budget-ML-DSA-65-2000-5s — seq 94.86 batch 41.17
+  PASS xcheck/budget-ML-DSA-87-100-1s — seq 16.60 batch 6.46
+  PASS xcheck/budget-ML-DSA-87-100-3s — seq 16.60 batch 6.46
+  PASS xcheck/budget-ML-DSA-87-100-5s — seq 16.60 batch 6.46
+  PASS xcheck/budget-ML-DSA-87-500-1s — seq 83.00 batch 32.30
+  PASS xcheck/budget-ML-DSA-87-500-3s — seq 83.00 batch 32.30
+  PASS xcheck/budget-ML-DSA-87-500-5s — seq 83.00 batch 32.30
+  PASS xcheck/budget-ML-DSA-87-1000-1s — seq 166.00 batch 64.61
+  PASS xcheck/budget-ML-DSA-87-1000-3s — seq 166.00 batch 64.61
+  PASS xcheck/budget-ML-DSA-87-1000-5s — seq 166.00 batch 64.61
+  PASS xcheck/budget-ML-DSA-87-2000-1s — seq 332.00 batch 129.21
+  PASS xcheck/budget-ML-DSA-87-2000-3s — seq 332.00 batch 129.21
+  PASS xcheck/budget-ML-DSA-87-2000-5s — seq 332.00 batch 129.21
+  PASS xcheck/backtoback-ML-DSA-44-1s
+  PASS xcheck/backtoback-ML-DSA-44-3s
+  PASS xcheck/backtoback-ML-DSA-44-5s
+  PASS xcheck/backtoback-ML-DSA-65-1s
+  PASS xcheck/backtoback-ML-DSA-65-3s
+  PASS xcheck/backtoback-ML-DSA-65-5s
+  PASS xcheck/backtoback-ML-DSA-87-1s
+  PASS xcheck/backtoback-ML-DSA-87-3s
+  PASS xcheck/backtoback-ML-DSA-87-5s
+  PASS xcheck/sweep-65-1000-f0.0 — recorded 47.43 vs 47.43
+  PASS xcheck/sweep-65-1000-f0.25 — recorded 40.718655 vs 40.718655
+  PASS xcheck/sweep-65-1000-f0.5 — recorded 34.007310000000004 vs 34.007310000000004
+  PASS xcheck/sweep-65-1000-f0.75 — recorded 27.295965 vs 27.295965
+  PASS xcheck/sweep-65-1000-f1.0 — recorded 20.58462 vs 20.58462
+  PASS xcheck/poisoned-ML-DSA-44-100
+  PASS xcheck/poisoned-ML-DSA-44-500
+  PASS xcheck/poisoned-ML-DSA-44-1000
+  PASS xcheck/poisoned-ML-DSA-44-2000
+  PASS xcheck/poisoned-ML-DSA-65-100
+  PASS xcheck/poisoned-ML-DSA-65-500
+  PASS xcheck/poisoned-ML-DSA-65-1000
+  PASS xcheck/poisoned-ML-DSA-65-2000
+  PASS xcheck/poisoned-ML-DSA-87-100
+  PASS xcheck/poisoned-ML-DSA-87-500
+  PASS xcheck/poisoned-ML-DSA-87-1000
+  PASS xcheck/poisoned-ML-DSA-87-2000
+  PASS xcheck/tamper-ML-DSA-44-valid
+  PASS xcheck/tamper-ML-DSA-44-message_tamper — stage challenge
+  PASS xcheck/tamper-ML-DSA-44-wrong_key — stage challenge
+  PASS xcheck/tamper-ML-DSA-44-challenge_tamper — stage challenge
+  PASS xcheck/tamper-ML-DSA-44-over_norm_z — stage norm
+  PASS xcheck/tamper-ML-DSA-44-over_hint_count — stage hint-count
+  PASS xcheck/tamper-ML-DSA-44-wrong_length — stage decode
+  PASS xcheck/tamper-ML-DSA-44-empty_sig — stage decode
+  PASS xcheck/tamper-ML-DSA-65-valid
+  PASS xcheck/tamper-ML-DSA-65-message_tamper — stage challenge
+  PASS xcheck/tamper-ML-DSA-65-wrong_key — stage challenge
+  PASS xcheck/tamper-ML-DSA-65-challenge_tamper — stage challenge
+  PASS xcheck/tamper-ML-DSA-65-over_norm_z — stage norm
+  PASS xcheck/tamper-ML-DSA-65-over_hint_count — stage hint-count
+  PASS xcheck/tamper-ML-DSA-65-wrong_length — stage decode
+  PASS xcheck/tamper-ML-DSA-65-empty_sig — stage decode
+  PASS xcheck/tamper-ML-DSA-87-valid
+  PASS xcheck/tamper-ML-DSA-87-message_tamper — stage challenge
+  PASS xcheck/tamper-ML-DSA-87-wrong_key — stage challenge
+  PASS xcheck/tamper-ML-DSA-87-challenge_tamper — stage challenge
+  PASS xcheck/tamper-ML-DSA-87-over_norm_z — stage norm
+  PASS xcheck/tamper-ML-DSA-87-over_hint_count — stage hint-count
+  PASS xcheck/tamper-ML-DSA-87-wrong_length — stage decode
+  PASS xcheck/tamper-ML-DSA-87-empty_sig — stage decode
+  PASS xcheck/adv-ML-DSA-44-max-hint-accepts
+  PASS xcheck/adv-ML-DSA-44-max-z-accepts
+  PASS xcheck/adv-ML-DSA-44-eq-z-rejects — stage norm
+  PASS xcheck/adv-ML-DSA-44-over_norm_z-rejects
+  PASS xcheck/adv-ML-DSA-44-over_hint_count-rejects
+  PASS xcheck/adv-ML-DSA-44-bad_challenge-rejects
+  PASS xcheck/adv-ML-DSA-44-wrong_length-rejects
+  PASS xcheck/adv-ML-DSA-44-empty-rejects
+  PASS xcheck/adv-ML-DSA-44-truncated-rejects
+  PASS xcheck/adv-ML-DSA-44-trailing_bytes-rejects
+  PASS xcheck/adv-ML-DSA-44-malformed-cheaper
+  PASS xcheck/adv-ML-DSA-44-max-hint-costlier
+  PASS xcheck/adv-ML-DSA-65-max-hint-accepts
+  PASS xcheck/adv-ML-DSA-65-max-z-accepts
+  PASS xcheck/adv-ML-DSA-65-eq-z-rejects — stage norm
+  PASS xcheck/adv-ML-DSA-65-over_norm_z-rejects
+  PASS xcheck/adv-ML-DSA-65-over_hint_count-rejects
+  PASS xcheck/adv-ML-DSA-65-bad_challenge-rejects
+  PASS xcheck/adv-ML-DSA-65-wrong_length-rejects
+  PASS xcheck/adv-ML-DSA-65-empty-rejects
+  PASS xcheck/adv-ML-DSA-65-truncated-rejects
+  PASS xcheck/adv-ML-DSA-65-trailing_bytes-rejects
+  PASS xcheck/adv-ML-DSA-65-malformed-cheaper
+  PASS xcheck/adv-ML-DSA-65-max-hint-costlier
+  PASS xcheck/adv-ML-DSA-87-max-hint-accepts
+  PASS xcheck/adv-ML-DSA-87-max-z-accepts
+  PASS xcheck/adv-ML-DSA-87-eq-z-rejects — stage norm
+  PASS xcheck/adv-ML-DSA-87-over_norm_z-rejects
+  PASS xcheck/adv-ML-DSA-87-over_hint_count-rejects
+  PASS xcheck/adv-ML-DSA-87-bad_challenge-rejects
+  PASS xcheck/adv-ML-DSA-87-wrong_length-rejects
+  PASS xcheck/adv-ML-DSA-87-empty-rejects
+  PASS xcheck/adv-ML-DSA-87-truncated-rejects
+  PASS xcheck/adv-ML-DSA-87-trailing_bytes-rejects
+  PASS xcheck/adv-ML-DSA-87-malformed-cheaper
+  PASS xcheck/adv-ML-DSA-87-max-hint-costlier
+  PASS xcheck/batch-equiv-ML-DSA-44
+  PASS xcheck/fallback-ML-DSA-44
+  PASS xcheck/cached-equiv-ML-DSA-44
+  PASS xcheck/batch-equiv-ML-DSA-65
+  PASS xcheck/fallback-ML-DSA-65
+  PASS xcheck/cached-equiv-ML-DSA-65
+  PASS xcheck/batch-equiv-ML-DSA-87
+  PASS xcheck/fallback-ML-DSA-87
+  PASS xcheck/cached-equiv-ML-DSA-87
+  PASS xcheck/mixed-signer-raises
+  PASS xcheck/rlc-verifier-absent
+  PASS xcheck/timing-label-source
+  PASS xcheck/timing-label
+
+RESULT: all 211 checks PASSED

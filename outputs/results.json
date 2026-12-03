@@ -1,0 +1,1239 @@
+{
+  "anchors": {
+    "ed25519_batch_speedup": {
+      "basis": "curve25519-voi PERFORMANCE.md (1024-batch 31.7 ms vs 76.8 ms serial)",
+      "factor": 2.4227129337539433
+    },
+    "karatay_44_verify_us": {
+      "basis": "Karatay 2026, Table 3.2 (liboqs reference C, Intel i7-1165G7)",
+      "us": 28.03
+    },
+    "karatay_65_verify_us": {
+      "basis": "Karatay 2026, Table 3.2 (liboqs reference C, Intel i7-1165G7)",
+      "us": 47.43
+    },
+    "qanum_87_verify_us": {
+      "basis": "Qanum research data, Zenodo 23721410 (liboqs, aarch64 performance core)",
+      "us": 166.0
+    },
+    "ture_cenk_arith_by_level": {
+      "basis": "Ture & Cenk ePrint 2024/1397 Table 16, at the paper's chosen batch numbers (4, 5, 4) for Dilithium 2/3/5 = ML-DSA-44/65/87",
+      "by_level": {
+        "ML-DSA-44": 0.2813,
+        "ML-DSA-65": 0.3333,
+        "ML-DSA-87": 0.3125
+      }
+    },
+    "ture_cenk_arith_min": {
+      "basis": "Ture & Cenk ePrint 2024/1397 abstract (minimum of 28.13/33.33/31.25%)",
+      "fraction": 0.2813
+    },
+    "ture_cenk_cycle_by_level": {
+      "basis": "Ture & Cenk ePrint 2024/1397 section 4.2 cycle table (20-signature batches) and abstract ('respectively')",
+      "by_level": {
+        "ML-DSA-44": 0.4988,
+        "ML-DSA-65": 0.566,
+        "ML-DSA-87": 0.6108
+      }
+    },
+    "ture_cenk_cycle_min": {
+      "basis": "Ture & Cenk ePrint 2024/1397 abstract (minimum of 49.88/56.60/61.08%)",
+      "fraction": 0.4988
+    }
+  },
+  "back_to_back": {
+    "ML-DSA-44": {
+      "1": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 280.97272,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 560.6
+      },
+      "3": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 280.97272,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 560.6
+      },
+      "5": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 280.97272,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 560.6
+      }
+    },
+    "ML-DSA-65": {
+      "1": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 411.6924,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 948.6
+      },
+      "3": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 411.6924,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 948.6
+      },
+      "5": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 411.6924,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 948.6
+      }
+    },
+    "ML-DSA-87": {
+      "1": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 1292.1439999999998,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 3320.0
+      },
+      "3": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 1292.1439999999998,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 3320.0
+      },
+      "5": {
+        "batch_fits": true,
+        "batch_ms_10_blocks": 1292.1439999999998,
+        "sequential_fits": true,
+        "sequential_ms_10_blocks": 3320.0
+      }
+    }
+  },
+  "block_bytes": {
+    "ML-DSA-44": {
+      "100": 242000,
+      "1000": 2420000,
+      "2000": 4840000,
+      "500": 1210000
+    },
+    "ML-DSA-65": {
+      "100": 330900,
+      "1000": 3309000,
+      "2000": 6618000,
+      "500": 1654500
+    },
+    "ML-DSA-87": {
+      "100": 462700,
+      "1000": 4627000,
+      "2000": 9254000,
+      "500": 2313500
+    }
+  },
+  "budget": {
+    "ML-DSA-44": {
+      "100": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 1.4048635999999999,
+          "batch_utilization_pct": 0.14048635999999998,
+          "sequential_fits": true,
+          "sequential_ms": 2.803,
+          "sequential_utilization_pct": 0.2803
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 1.4048635999999999,
+          "batch_utilization_pct": 0.046828786666666664,
+          "sequential_fits": true,
+          "sequential_ms": 2.803,
+          "sequential_utilization_pct": 0.09343333333333334
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 1.4048635999999999,
+          "batch_utilization_pct": 0.028097272,
+          "sequential_fits": true,
+          "sequential_ms": 2.803,
+          "sequential_utilization_pct": 0.056060000000000006
+        }
+      },
+      "1000": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 14.048635999999998,
+          "batch_utilization_pct": 1.4048635999999999,
+          "sequential_fits": true,
+          "sequential_ms": 28.03,
+          "sequential_utilization_pct": 2.803
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 14.048635999999998,
+          "batch_utilization_pct": 0.4682878666666666,
+          "sequential_fits": true,
+          "sequential_ms": 28.03,
+          "sequential_utilization_pct": 0.9343333333333333
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 14.048635999999998,
+          "batch_utilization_pct": 0.28097271999999995,
+          "sequential_fits": true,
+          "sequential_ms": 28.03,
+          "sequential_utilization_pct": 0.5606
+        }
+      },
+      "2000": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 28.097271999999997,
+          "batch_utilization_pct": 2.8097271999999998,
+          "sequential_fits": true,
+          "sequential_ms": 56.06,
+          "sequential_utilization_pct": 5.606
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 28.097271999999997,
+          "batch_utilization_pct": 0.9365757333333332,
+          "sequential_fits": true,
+          "sequential_ms": 56.06,
+          "sequential_utilization_pct": 1.8686666666666667
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 28.097271999999997,
+          "batch_utilization_pct": 0.5619454399999999,
+          "sequential_fits": true,
+          "sequential_ms": 56.06,
+          "sequential_utilization_pct": 1.1212
+        }
+      },
+      "500": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 7.024317999999999,
+          "batch_utilization_pct": 0.7024317999999999,
+          "sequential_fits": true,
+          "sequential_ms": 14.015,
+          "sequential_utilization_pct": 1.4015
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 7.024317999999999,
+          "batch_utilization_pct": 0.2341439333333333,
+          "sequential_fits": true,
+          "sequential_ms": 14.015,
+          "sequential_utilization_pct": 0.4671666666666667
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 7.024317999999999,
+          "batch_utilization_pct": 0.14048635999999998,
+          "sequential_fits": true,
+          "sequential_ms": 14.015,
+          "sequential_utilization_pct": 0.2803
+        }
+      }
+    },
+    "ML-DSA-65": {
+      "100": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 2.0584620000000005,
+          "batch_utilization_pct": 0.20584620000000003,
+          "sequential_fits": true,
+          "sequential_ms": 4.743,
+          "sequential_utilization_pct": 0.4743
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 2.0584620000000005,
+          "batch_utilization_pct": 0.06861540000000001,
+          "sequential_fits": true,
+          "sequential_ms": 4.743,
+          "sequential_utilization_pct": 0.1581
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 2.0584620000000005,
+          "batch_utilization_pct": 0.04116924000000001,
+          "sequential_fits": true,
+          "sequential_ms": 4.743,
+          "sequential_utilization_pct": 0.09486
+        }
+      },
+      "1000": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 20.58462,
+          "batch_utilization_pct": 2.058462,
+          "sequential_fits": true,
+          "sequential_ms": 47.43,
+          "sequential_utilization_pct": 4.743
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 20.58462,
+          "batch_utilization_pct": 0.686154,
+          "sequential_fits": true,
+          "sequential_ms": 47.43,
+          "sequential_utilization_pct": 1.581
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 20.58462,
+          "batch_utilization_pct": 0.4116924,
+          "sequential_fits": true,
+          "sequential_ms": 47.43,
+          "sequential_utilization_pct": 0.9486
+        }
+      },
+      "2000": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 41.16924,
+          "batch_utilization_pct": 4.116924,
+          "sequential_fits": true,
+          "sequential_ms": 94.86,
+          "sequential_utilization_pct": 9.486
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 41.16924,
+          "batch_utilization_pct": 1.372308,
+          "sequential_fits": true,
+          "sequential_ms": 94.86,
+          "sequential_utilization_pct": 3.162
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 41.16924,
+          "batch_utilization_pct": 0.8233848,
+          "sequential_fits": true,
+          "sequential_ms": 94.86,
+          "sequential_utilization_pct": 1.8972
+        }
+      },
+      "500": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 10.29231,
+          "batch_utilization_pct": 1.029231,
+          "sequential_fits": true,
+          "sequential_ms": 23.715,
+          "sequential_utilization_pct": 2.3715
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 10.29231,
+          "batch_utilization_pct": 0.343077,
+          "sequential_fits": true,
+          "sequential_ms": 23.715,
+          "sequential_utilization_pct": 0.7905
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 10.29231,
+          "batch_utilization_pct": 0.2058462,
+          "sequential_fits": true,
+          "sequential_ms": 23.715,
+          "sequential_utilization_pct": 0.4743
+        }
+      }
+    },
+    "ML-DSA-87": {
+      "100": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 6.46072,
+          "batch_utilization_pct": 0.646072,
+          "sequential_fits": true,
+          "sequential_ms": 16.6,
+          "sequential_utilization_pct": 1.6600000000000001
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 6.46072,
+          "batch_utilization_pct": 0.21535733333333335,
+          "sequential_fits": true,
+          "sequential_ms": 16.6,
+          "sequential_utilization_pct": 0.5533333333333335
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 6.46072,
+          "batch_utilization_pct": 0.1292144,
+          "sequential_fits": true,
+          "sequential_ms": 16.6,
+          "sequential_utilization_pct": 0.3320000000000001
+        }
+      },
+      "1000": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 64.60719999999999,
+          "batch_utilization_pct": 6.460719999999999,
+          "sequential_fits": true,
+          "sequential_ms": 166.0,
+          "sequential_utilization_pct": 16.6
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 64.60719999999999,
+          "batch_utilization_pct": 2.153573333333333,
+          "sequential_fits": true,
+          "sequential_ms": 166.0,
+          "sequential_utilization_pct": 5.533333333333333
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 64.60719999999999,
+          "batch_utilization_pct": 1.292144,
+          "sequential_fits": true,
+          "sequential_ms": 166.0,
+          "sequential_utilization_pct": 3.32
+        }
+      },
+      "2000": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 129.21439999999998,
+          "batch_utilization_pct": 12.921439999999999,
+          "sequential_fits": true,
+          "sequential_ms": 332.0,
+          "sequential_utilization_pct": 33.2
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 129.21439999999998,
+          "batch_utilization_pct": 4.307146666666666,
+          "sequential_fits": true,
+          "sequential_ms": 332.0,
+          "sequential_utilization_pct": 11.066666666666666
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 129.21439999999998,
+          "batch_utilization_pct": 2.584288,
+          "sequential_fits": true,
+          "sequential_ms": 332.0,
+          "sequential_utilization_pct": 6.64
+        }
+      },
+      "500": {
+        "1": {
+          "batch_fits": true,
+          "batch_ms": 32.303599999999996,
+          "batch_utilization_pct": 3.2303599999999997,
+          "sequential_fits": true,
+          "sequential_ms": 83.0,
+          "sequential_utilization_pct": 8.3
+        },
+        "3": {
+          "batch_fits": true,
+          "batch_ms": 32.303599999999996,
+          "batch_utilization_pct": 1.0767866666666666,
+          "sequential_fits": true,
+          "sequential_ms": 83.0,
+          "sequential_utilization_pct": 2.7666666666666666
+        },
+        "5": {
+          "batch_fits": true,
+          "batch_ms": 32.303599999999996,
+          "batch_utilization_pct": 0.646072,
+          "sequential_fits": true,
+          "sequential_ms": 83.0,
+          "sequential_utilization_pct": 1.66
+        }
+      }
+    }
+  },
+  "chain": {
+    "commit_short": "ee0d559",
+    "consensus_signatures_per_block_core_case": 11,
+    "fips204_crate": "0.4.6",
+    "legacy_baseline": {
+      "commit_short": "0085a1f",
+      "network": "postfiatd"
+    },
+    "network": "postfiatl1v2",
+    "quorum": 5,
+    "signature_scheme": "ML-DSA-65",
+    "validators": 6
+  },
+  "demos": {
+    "adversarial": {
+      "ML-DSA-44": {
+        "bad_challenge": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 77
+        },
+        "empty": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "eq_z_norm": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 4
+        },
+        "max_hint": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 117
+        },
+        "max_z_norm": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 77
+        },
+        "over_hint_count": {
+          "accepted": false,
+          "reject_stage": "hint-count",
+          "units_total": 4
+        },
+        "over_norm_z": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 4
+        },
+        "trailing_bytes": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "truncated": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "valid": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 77
+        },
+        "wrong_length": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "zero_z": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 77
+        }
+      },
+      "ML-DSA-65": {
+        "bad_challenge": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 93
+        },
+        "empty": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "eq_z_norm": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 5
+        },
+        "max_hint": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 121
+        },
+        "max_z_norm": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 93
+        },
+        "over_hint_count": {
+          "accepted": false,
+          "reject_stage": "hint-count",
+          "units_total": 5
+        },
+        "over_norm_z": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 5
+        },
+        "trailing_bytes": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "truncated": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "valid": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 93
+        },
+        "wrong_length": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "zero_z": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 93
+        }
+      },
+      "ML-DSA-87": {
+        "bad_challenge": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 157
+        },
+        "empty": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "eq_z_norm": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 7
+        },
+        "max_hint": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 195
+        },
+        "max_z_norm": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 157
+        },
+        "over_hint_count": {
+          "accepted": false,
+          "reject_stage": "hint-count",
+          "units_total": 7
+        },
+        "over_norm_z": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 7
+        },
+        "trailing_bytes": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "truncated": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "valid": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 157
+        },
+        "wrong_length": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "zero_z": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 157
+        }
+      }
+    },
+    "batch_equivalence": {
+      "ML-DSA-44": {
+        "batch_accepts_iff_all_sequential_accept": true,
+        "poisoned_all_sequential_accepted": false,
+        "poisoned_batch_accepted": false,
+        "valid_all_sequential_accepted": true,
+        "valid_batch_accepted": true
+      },
+      "ML-DSA-65": {
+        "batch_accepts_iff_all_sequential_accept": true,
+        "poisoned_all_sequential_accepted": false,
+        "poisoned_batch_accepted": false,
+        "valid_all_sequential_accepted": true,
+        "valid_batch_accepted": true
+      },
+      "ML-DSA-87": {
+        "batch_accepts_iff_all_sequential_accept": true,
+        "poisoned_all_sequential_accepted": false,
+        "poisoned_batch_accepted": false,
+        "valid_all_sequential_accepted": true,
+        "valid_batch_accepted": true
+      }
+    },
+    "cached_equivalence": {
+      "ML-DSA-44": true,
+      "ML-DSA-65": true,
+      "ML-DSA-87": true
+    },
+    "mixed_signer_raises": true,
+    "poisoned_fallback": {
+      "ML-DSA-44": {
+        "bad_index": 500,
+        "bad_indices": [
+          500
+        ],
+        "batch_units_total": 56516,
+        "fallback_units_total": 133516,
+        "fallback_used": true,
+        "n": 1000,
+        "n_accepted": 999,
+        "sequential_units_total": 77000
+      },
+      "ML-DSA-65": {
+        "bad_index": 500,
+        "bad_indices": [
+          500
+        ],
+        "batch_units_total": 53032,
+        "fallback_units_total": 146032,
+        "fallback_used": true,
+        "n": 1000,
+        "n_accepted": 999,
+        "sequential_units_total": 93000
+      },
+      "ML-DSA-87": {
+        "bad_index": 500,
+        "bad_indices": [
+          500
+        ],
+        "batch_units_total": 83556,
+        "fallback_units_total": 240556,
+        "fallback_used": true,
+        "n": 1000,
+        "n_accepted": 999,
+        "sequential_units_total": 157000
+      }
+    },
+    "rlc_verifier_absent": true,
+    "tamper": {
+      "ML-DSA-44": {
+        "challenge_tamper": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 77
+        },
+        "empty_sig": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "message_tamper": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 77
+        },
+        "over_hint_count": {
+          "accepted": false,
+          "reject_stage": "hint-count",
+          "units_total": 4
+        },
+        "over_norm_z": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 4
+        },
+        "valid": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 77
+        },
+        "wrong_key": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 77
+        },
+        "wrong_length": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        }
+      },
+      "ML-DSA-65": {
+        "challenge_tamper": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 93
+        },
+        "empty_sig": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "message_tamper": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 93
+        },
+        "over_hint_count": {
+          "accepted": false,
+          "reject_stage": "hint-count",
+          "units_total": 5
+        },
+        "over_norm_z": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 5
+        },
+        "valid": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 93
+        },
+        "wrong_key": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 93
+        },
+        "wrong_length": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        }
+      },
+      "ML-DSA-87": {
+        "challenge_tamper": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 157
+        },
+        "empty_sig": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        },
+        "message_tamper": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 157
+        },
+        "over_hint_count": {
+          "accepted": false,
+          "reject_stage": "hint-count",
+          "units_total": 7
+        },
+        "over_norm_z": {
+          "accepted": false,
+          "reject_stage": "norm",
+          "units_total": 7
+        },
+        "valid": {
+          "accepted": true,
+          "reject_stage": "ok",
+          "units_total": 157
+        },
+        "wrong_key": {
+          "accepted": false,
+          "reject_stage": "challenge",
+          "units_total": 157
+        },
+        "wrong_length": {
+          "accepted": false,
+          "reject_stage": "decode",
+          "units_total": 0
+        }
+      }
+    }
+  },
+  "labels": {
+    "budget": "COMPUTED-FROM-PUBLISHED: arithmetic on published reference verify times and the assumed block intervals; not new measurements. Sequential figures are direct multiplication of a cited anchor; batch and poisoned-fallback figures are HYPOTHETICAL CROSS-SOURCE PROJECTIONS \u2014 they apply Ture-Cenk's per-level cycle improvements (measured on the paper's implementation, 20-signature batches) to anchors from different hardware.",
+    "demos": "MEASURED (outcomes): toy model run locally; deterministic, no wall clock involved",
+    "op_counts": "COMPUTED-FROM-PUBLISHED: operation counts from the FIPS 204 structure and the per-level Ture-Cenk arithmetic improvements; toy-model units, not production cycles. The toy work-unit weights (one SHAKE digest per ExpandA unit, 8 modular multiply-adds per arith unit) are this pack's modelling choice, not published measurements.",
+    "sig_sizes": "SECONDARY: figures from FIPS 204 Table 2; not measured here",
+    "timings": "MEASURED (wall clock): see outputs/timings.json; toy model only, NOT production performance"
+  },
+  "op_counts": {
+    "ML-DSA-44": {
+      "100": {
+        "batch": {
+          "challenge": 100,
+          "expand": 16,
+          "matvec": 1150,
+          "norm": 400,
+          "total": 5666,
+          "usehint": 4000
+        },
+        "cached_a": {
+          "challenge": 100,
+          "expand": 16,
+          "matvec": 1600,
+          "norm": 400,
+          "total": 6116,
+          "usehint": 4000
+        },
+        "sequential": {
+          "challenge": 100,
+          "expand": 1600,
+          "matvec": 1600,
+          "norm": 400,
+          "total": 7700,
+          "usehint": 4000
+        }
+      },
+      "1000": {
+        "batch": {
+          "challenge": 1000,
+          "expand": 16,
+          "matvec": 11500,
+          "norm": 4000,
+          "total": 56516,
+          "usehint": 40000
+        },
+        "cached_a": {
+          "challenge": 1000,
+          "expand": 16,
+          "matvec": 16000,
+          "norm": 4000,
+          "total": 61016,
+          "usehint": 40000
+        },
+        "sequential": {
+          "challenge": 1000,
+          "expand": 16000,
+          "matvec": 16000,
+          "norm": 4000,
+          "total": 77000,
+          "usehint": 40000
+        }
+      },
+      "2000": {
+        "batch": {
+          "challenge": 2000,
+          "expand": 16,
+          "matvec": 22999,
+          "norm": 8000,
+          "total": 113015,
+          "usehint": 80000
+        },
+        "cached_a": {
+          "challenge": 2000,
+          "expand": 16,
+          "matvec": 32000,
+          "norm": 8000,
+          "total": 122016,
+          "usehint": 80000
+        },
+        "sequential": {
+          "challenge": 2000,
+          "expand": 32000,
+          "matvec": 32000,
+          "norm": 8000,
+          "total": 154000,
+          "usehint": 80000
+        }
+      },
+      "500": {
+        "batch": {
+          "challenge": 500,
+          "expand": 16,
+          "matvec": 5750,
+          "norm": 2000,
+          "total": 28266,
+          "usehint": 20000
+        },
+        "cached_a": {
+          "challenge": 500,
+          "expand": 16,
+          "matvec": 8000,
+          "norm": 2000,
+          "total": 30516,
+          "usehint": 20000
+        },
+        "sequential": {
+          "challenge": 500,
+          "expand": 8000,
+          "matvec": 8000,
+          "norm": 2000,
+          "total": 38500,
+          "usehint": 20000
+        }
+      }
+    },
+    "ML-DSA-65": {
+      "100": {
+        "batch": {
+          "challenge": 100,
+          "expand": 30,
+          "matvec": 2001,
+          "norm": 500,
+          "total": 5331,
+          "usehint": 2700
+        },
+        "cached_a": {
+          "challenge": 100,
+          "expand": 30,
+          "matvec": 3000,
+          "norm": 500,
+          "total": 6330,
+          "usehint": 2700
+        },
+        "sequential": {
+          "challenge": 100,
+          "expand": 3000,
+          "matvec": 3000,
+          "norm": 500,
+          "total": 9300,
+          "usehint": 2700
+        }
+      },
+      "1000": {
+        "batch": {
+          "challenge": 1000,
+          "expand": 30,
+          "matvec": 20002,
+          "norm": 5000,
+          "total": 53032,
+          "usehint": 27000
+        },
+        "cached_a": {
+          "challenge": 1000,
+          "expand": 30,
+          "matvec": 30000,
+          "norm": 5000,
+          "total": 63030,
+          "usehint": 27000
+        },
+        "sequential": {
+          "challenge": 1000,
+          "expand": 30000,
+          "matvec": 30000,
+          "norm": 5000,
+          "total": 93000,
+          "usehint": 27000
+        }
+      },
+      "2000": {
+        "batch": {
+          "challenge": 2000,
+          "expand": 30,
+          "matvec": 40003,
+          "norm": 10000,
+          "total": 106033,
+          "usehint": 54000
+        },
+        "cached_a": {
+          "challenge": 2000,
+          "expand": 30,
+          "matvec": 60000,
+          "norm": 10000,
+          "total": 126030,
+          "usehint": 54000
+        },
+        "sequential": {
+          "challenge": 2000,
+          "expand": 60000,
+          "matvec": 60000,
+          "norm": 10000,
+          "total": 186000,
+          "usehint": 54000
+        }
+      },
+      "500": {
+        "batch": {
+          "challenge": 500,
+          "expand": 30,
+          "matvec": 10001,
+          "norm": 2500,
+          "total": 26531,
+          "usehint": 13500
+        },
+        "cached_a": {
+          "challenge": 500,
+          "expand": 30,
+          "matvec": 15000,
+          "norm": 2500,
+          "total": 31530,
+          "usehint": 13500
+        },
+        "sequential": {
+          "challenge": 500,
+          "expand": 15000,
+          "matvec": 15000,
+          "norm": 2500,
+          "total": 46500,
+          "usehint": 13500
+        }
+      }
+    },
+    "ML-DSA-87": {
+      "100": {
+        "batch": {
+          "challenge": 100,
+          "expand": 56,
+          "matvec": 3850,
+          "norm": 700,
+          "total": 8406,
+          "usehint": 3700
+        },
+        "cached_a": {
+          "challenge": 100,
+          "expand": 56,
+          "matvec": 5600,
+          "norm": 700,
+          "total": 10156,
+          "usehint": 3700
+        },
+        "sequential": {
+          "challenge": 100,
+          "expand": 5600,
+          "matvec": 5600,
+          "norm": 700,
+          "total": 15700,
+          "usehint": 3700
+        }
+      },
+      "1000": {
+        "batch": {
+          "challenge": 1000,
+          "expand": 56,
+          "matvec": 38500,
+          "norm": 7000,
+          "total": 83556,
+          "usehint": 37000
+        },
+        "cached_a": {
+          "challenge": 1000,
+          "expand": 56,
+          "matvec": 56000,
+          "norm": 7000,
+          "total": 101056,
+          "usehint": 37000
+        },
+        "sequential": {
+          "challenge": 1000,
+          "expand": 56000,
+          "matvec": 56000,
+          "norm": 7000,
+          "total": 157000,
+          "usehint": 37000
+        }
+      },
+      "2000": {
+        "batch": {
+          "challenge": 2000,
+          "expand": 56,
+          "matvec": 77000,
+          "norm": 14000,
+          "total": 167056,
+          "usehint": 74000
+        },
+        "cached_a": {
+          "challenge": 2000,
+          "expand": 56,
+          "matvec": 112000,
+          "norm": 14000,
+          "total": 202056,
+          "usehint": 74000
+        },
+        "sequential": {
+          "challenge": 2000,
+          "expand": 112000,
+          "matvec": 112000,
+          "norm": 14000,
+          "total": 314000,
+          "usehint": 74000
+        }
+      },
+      "500": {
+        "batch": {
+          "challenge": 500,
+          "expand": 56,
+          "matvec": 19250,
+          "norm": 3500,
+          "total": 41806,
+          "usehint": 18500
+        },
+        "cached_a": {
+          "challenge": 500,
+          "expand": 56,
+          "matvec": 28000,
+          "norm": 3500,
+          "total": 50556,
+          "usehint": 18500
+        },
+        "sequential": {
+          "challenge": 500,
+          "expand": 28000,
+          "matvec": 28000,
+          "norm": 3500,
+          "total": 78500,
+          "usehint": 18500
+        }
+      }
+    }
+  },
+  "poisoned_fallback_ms": {
+    "ML-DSA-44": {
+      "100": 4.2078636,
+      "1000": 42.078636,
+      "2000": 84.157272,
+      "500": 21.039318
+    },
+    "ML-DSA-65": {
+      "100": 6.801462000000001,
+      "1000": 68.01462000000001,
+      "2000": 136.02924000000002,
+      "500": 34.007310000000004
+    },
+    "ML-DSA-87": {
+      "100": 23.060720000000003,
+      "1000": 230.60719999999998,
+      "2000": 461.21439999999996,
+      "500": 115.30359999999999
+    }
+  },
+  "same_signer_sweep": {
+    "ML-DSA-65": {
+      "1000": {
+        "0.0": 47.43,
+        "0.25": 40.718655,
+        "0.5": 34.007310000000004,
+        "0.75": 27.295965,
+        "1.0": 20.58462
+      }
+    }
+  },
+  "sig_sizes": {
+    "ML-DSA-44": {
+      "category": 2,
+      "gamma1": 131072,
+      "k": 4,
+      "l": 4,
+      "omega": 80,
+      "pk_bytes": 1312,
+      "sig_bytes": 2420,
+      "sk_bytes": 2560,
+      "tau": 39
+    },
+    "ML-DSA-65": {
+      "category": 3,
+      "gamma1": 524288,
+      "k": 6,
+      "l": 5,
+      "omega": 55,
+      "pk_bytes": 1952,
+      "sig_bytes": 3309,
+      "sk_bytes": 4032,
+      "tau": 49
+    },
+    "ML-DSA-87": {
+      "category": 5,
+      "gamma1": 524288,
+      "k": 8,
+      "l": 7,
+      "omega": 75,
+      "pk_bytes": 2592,
+      "sig_bytes": 4627,
+      "sk_bytes": 4896,
+      "tau": 60
+    }
+  },
+  "timing_label": "toy-model local timings (pure-Python structural toy model of ML-DSA verification); NOT production verification latency"
+}

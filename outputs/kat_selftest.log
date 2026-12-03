@@ -1,0 +1,102 @@
+=== mldsa batch-verification KAT self-tests ===
+
+  PASS sizes/ml-dsa-44 — pk 1312 sk 2560 sig 2420
+  PASS sizes/ml-dsa-65 — pk 1952 sk 4032 sig 3309
+  PASS sizes/ml-dsa-87 — pk 2592 sk 4896 sig 4627
+  PASS sizes/ml-dsa-44-not-v31 — v3.1 sizes rejected
+  PASS sizes/ml-dsa-65-not-v31 — v3.1 sizes rejected
+  PASS sizes/ml-dsa-87-not-v31 — v3.1 sizes rejected
+  PASS params/ml-dsa-44
+  PASS params/ml-dsa-65
+  PASS params/ml-dsa-87
+  PASS params/q
+  PASS params/n
+  PASS verify/ml-dsa-44-accepts
+  PASS verify/ml-dsa-44-deterministic
+  PASS verify/ml-dsa-44-max-hint-accepts — hint_count=80
+  PASS verify/ml-dsa-44-max-z-accepts — z_norm=gamma1-beta-1=130993
+  PASS verify/ml-dsa-44-eq-z-rejects — z_norm=gamma1-beta rejects (strict inequality)
+  PASS verify/ml-dsa-65-accepts
+  PASS verify/ml-dsa-65-deterministic
+  PASS verify/ml-dsa-65-max-hint-accepts — hint_count=55
+  PASS verify/ml-dsa-65-max-z-accepts — z_norm=gamma1-beta-1=524091
+  PASS verify/ml-dsa-65-eq-z-rejects — z_norm=gamma1-beta rejects (strict inequality)
+  PASS verify/ml-dsa-87-accepts
+  PASS verify/ml-dsa-87-deterministic
+  PASS verify/ml-dsa-87-max-hint-accepts — hint_count=75
+  PASS verify/ml-dsa-87-max-z-accepts — z_norm=gamma1-beta-1=524167
+  PASS verify/ml-dsa-87-eq-z-rejects — z_norm=gamma1-beta rejects (strict inequality)
+  PASS tamper/ml-dsa-44-message
+  PASS tamper/ml-dsa-44-wrong-key
+  PASS tamper/ml-dsa-44-challenge
+  PASS tamper/ml-dsa-44-over-norm
+  PASS tamper/ml-dsa-44-over-hint
+  PASS tamper/ml-dsa-44-wrong-length
+  PASS tamper/ml-dsa-44-empty
+  PASS tamper/ml-dsa-44-truncated
+  PASS tamper/ml-dsa-44-trailing
+  PASS tamper/ml-dsa-44-malformed-cheaper
+  PASS tamper/ml-dsa-44-max-hint-costlier
+  PASS tamper/ml-dsa-44-zero-z-toy-limitation — toy-only: challenge self-consistent by construction
+  PASS tamper/ml-dsa-65-message
+  PASS tamper/ml-dsa-65-wrong-key
+  PASS tamper/ml-dsa-65-challenge
+  PASS tamper/ml-dsa-65-over-norm
+  PASS tamper/ml-dsa-65-over-hint
+  PASS tamper/ml-dsa-65-wrong-length
+  PASS tamper/ml-dsa-65-empty
+  PASS tamper/ml-dsa-65-truncated
+  PASS tamper/ml-dsa-65-trailing
+  PASS tamper/ml-dsa-65-malformed-cheaper
+  PASS tamper/ml-dsa-65-max-hint-costlier
+  PASS tamper/ml-dsa-65-zero-z-toy-limitation — toy-only: challenge self-consistent by construction
+  PASS tamper/ml-dsa-87-message
+  PASS tamper/ml-dsa-87-wrong-key
+  PASS tamper/ml-dsa-87-challenge
+  PASS tamper/ml-dsa-87-over-norm
+  PASS tamper/ml-dsa-87-over-hint
+  PASS tamper/ml-dsa-87-wrong-length
+  PASS tamper/ml-dsa-87-empty
+  PASS tamper/ml-dsa-87-truncated
+  PASS tamper/ml-dsa-87-trailing
+  PASS tamper/ml-dsa-87-malformed-cheaper
+  PASS tamper/ml-dsa-87-max-hint-costlier
+  PASS tamper/ml-dsa-87-zero-z-toy-limitation — toy-only: challenge self-consistent by construction
+  PASS batch/ml-dsa-44-valid-accepts
+  PASS batch/ml-dsa-44-equiv-valid
+  PASS batch/ml-dsa-44-poisoned-rejects
+  PASS batch/ml-dsa-44-equiv-poisoned
+  PASS batch/ml-dsa-44-no-identification
+  PASS batch/ml-dsa-44-fallback-identifies
+  PASS batch/ml-dsa-44-cheaper-than-sequential — batch 5666 < seq 7700
+  PASS batch/ml-dsa-44-cached-between — batch 5666 < cached 6116 < seq 7700
+  PASS batch/ml-dsa-44-cached-equiv
+  PASS batch/ml-dsa-44-expand-share — expand share 0.21
+  PASS batch/ml-dsa-65-valid-accepts
+  PASS batch/ml-dsa-65-equiv-valid
+  PASS batch/ml-dsa-65-poisoned-rejects
+  PASS batch/ml-dsa-65-equiv-poisoned
+  PASS batch/ml-dsa-65-no-identification
+  PASS batch/ml-dsa-65-fallback-identifies
+  PASS batch/ml-dsa-65-cheaper-than-sequential — batch 5331 < seq 9300
+  PASS batch/ml-dsa-65-cached-between — batch 5331 < cached 6330 < seq 9300
+  PASS batch/ml-dsa-65-cached-equiv
+  PASS batch/ml-dsa-65-expand-share — expand share 0.32
+  PASS batch/ml-dsa-87-valid-accepts
+  PASS batch/ml-dsa-87-equiv-valid
+  PASS batch/ml-dsa-87-poisoned-rejects
+  PASS batch/ml-dsa-87-equiv-poisoned
+  PASS batch/ml-dsa-87-no-identification
+  PASS batch/ml-dsa-87-fallback-identifies
+  PASS batch/ml-dsa-87-cheaper-than-sequential — batch 8406 < seq 15700
+  PASS batch/ml-dsa-87-cached-between — batch 8406 < cached 10156 < seq 15700
+  PASS batch/ml-dsa-87-cached-equiv
+  PASS batch/ml-dsa-87-expand-share — expand share 0.36
+  PASS batch/mixed-signer-raises
+  PASS rlc/no-rlc-verifier — no RLC construction implemented
+  PASS label/toy-model-not-production
+  PASS p95/three-samples-is-max — ceil(0.95*3)=3rd of 3 samples
+  PASS p95/twenty-samples-nearest-rank — ceil(0.95*20)=19th of 20 samples
+  PASS p95/never-above-max
+
+RESULT: all 98 KAT self-tests PASSED

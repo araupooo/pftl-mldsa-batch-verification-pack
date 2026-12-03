@@ -1,0 +1,67 @@
+ML-DSA signature sizes and block verification model
+===================================================
+
+Signature sizes are FIPS 204 Table 2 (pk / expanded sk / sig):
+  ML-DSA-44: 1,312 / 2,560 / 2,420 bytes
+  ML-DSA-65: 1,952 / 4,032 / 3,309 bytes
+  ML-DSA-87: 2,592 / 4,896 / 4,627 bytes
+Dilithium v3.1 sizes (sk 2528/4000/4864, sig 2420/3293/4595)
+are NOT FIPS 204 sizes and are NOT used here.
+
+Block signature bytes (n x sig_bytes):
+  ML-DSA-44 x100     242,000 bytes
+  ML-DSA-44 x500   1,210,000 bytes
+  ML-DSA-44 x1000  2,420,000 bytes
+  ML-DSA-44 x2000  4,840,000 bytes
+  ML-DSA-65 x100     330,900 bytes
+  ML-DSA-65 x500   1,654,500 bytes
+  ML-DSA-65 x1000  3,309,000 bytes
+  ML-DSA-65 x2000  6,618,000 bytes
+  ML-DSA-87 x100     462,700 bytes
+  ML-DSA-87 x500   2,313,500 bytes
+  ML-DSA-87 x1000  4,627,000 bytes
+  ML-DSA-87 x2000  9,254,000 bytes
+
+Toy-model work units per block (sequential / cached-A / batch):
+  ML-DSA-44 x100  seq    7,700  cached    6,116  batch    5,666
+  ML-DSA-44 x500  seq   38,500  cached   30,516  batch   28,266
+  ML-DSA-44 x1000 seq   77,000  cached   61,016  batch   56,516
+  ML-DSA-44 x2000 seq  154,000  cached  122,016  batch  113,015
+  ML-DSA-65 x100  seq    9,300  cached    6,330  batch    5,331
+  ML-DSA-65 x500  seq   46,500  cached   31,530  batch   26,531
+  ML-DSA-65 x1000 seq   93,000  cached   63,030  batch   53,032
+  ML-DSA-65 x2000 seq  186,000  cached  126,030  batch  106,033
+  ML-DSA-87 x100  seq   15,700  cached   10,156  batch    8,406
+  ML-DSA-87 x500  seq   78,500  cached   50,556  batch   41,806
+  ML-DSA-87 x1000 seq  157,000  cached  101,056  batch   83,556
+  ML-DSA-87 x2000 seq  314,000  cached  202,056  batch  167,056
+
+Production budget model (published reference verify times;
+Karatay liboqs 28.03/47.43 us for 44/65, Qanum 166 us for 87):
+  ML-DSA-44 x100  sequential     2.80 ms  batch     1.40 ms  (1 s assumed interval)
+  ML-DSA-44 x500  sequential    14.02 ms  batch     7.02 ms  (1 s assumed interval)
+  ML-DSA-44 x1000 sequential    28.03 ms  batch    14.05 ms  (1 s assumed interval)
+  ML-DSA-44 x2000 sequential    56.06 ms  batch    28.10 ms  (1 s assumed interval)
+  ML-DSA-65 x100  sequential     4.74 ms  batch     2.06 ms  (1 s assumed interval)
+  ML-DSA-65 x500  sequential    23.71 ms  batch    10.29 ms  (1 s assumed interval)
+  ML-DSA-65 x1000 sequential    47.43 ms  batch    20.58 ms  (1 s assumed interval)
+  ML-DSA-65 x2000 sequential    94.86 ms  batch    41.17 ms  (1 s assumed interval)
+  ML-DSA-87 x100  sequential    16.60 ms  batch     6.46 ms  (1 s assumed interval)
+  ML-DSA-87 x500  sequential    83.00 ms  batch    32.30 ms  (1 s assumed interval)
+  ML-DSA-87 x1000 sequential   166.00 ms  batch    64.61 ms  (1 s assumed interval)
+  ML-DSA-87 x2000 sequential   332.00 ms  batch   129.21 ms  (1 s assumed interval)
+
+Worst case (poisoned batch: batch + full sequential fallback):
+  ML-DSA-44 x100      4.21 ms
+  ML-DSA-44 x500     21.04 ms
+  ML-DSA-44 x1000    42.08 ms
+  ML-DSA-44 x2000    84.16 ms
+  ML-DSA-65 x100      6.80 ms
+  ML-DSA-65 x500     34.01 ms
+  ML-DSA-65 x1000    68.01 ms
+  ML-DSA-65 x2000   136.03 ms
+  ML-DSA-87 x100     23.06 ms
+  ML-DSA-87 x500    115.30 ms
+  ML-DSA-87 x1000   230.61 ms
+  ML-DSA-87 x2000   461.21 ms
+

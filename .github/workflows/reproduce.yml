@@ -1,0 +1,109 @@
+name: reproduce
+
+# Fresh-clone reproduction: clone the pack, verify the COMMITTED manifests
+# before any regeneration, re-run the benchmarks, and compare the
+# regenerated DETERMINISTIC outputs and manifests against the saved
+# committed originals. This workflow runs on every push and pull request.
+#
+# Fail-closed order (finding: regenerating manifests before verifying
+# them is self-fulfilling -- drifted outputs simply acquire new matching
+# digests and pass):
+#   1. verify the committed manifests against the committed files;
+#   2. save the committed deterministic outputs + manifests aside;
+#   3. run the full pipeline (KAT self-tests + benchmarks + manifests
+#      + mutation tests + narrative re-sync + claim/narrative checks);
+#   4. compare regenerated DETERMINISTIC outputs/manifests byte-for-byte
+#      against the saved committed originals (any drift fails the run);
+#   5. re-verify the (regenerated) manifests, re-check the narrative
+#      against the REGENERATED timings (the pipeline re-syncs it
+#      first, so this gate proves the shipped snapshot is
+#      consistent), and run the clean-room proof.
+#
+# Timing artifacts (outputs/timings.json, outputs/benchmark.log,
+# outputs/provenance.json) are NOT byte-compared: wall-clock values
+# and live environment change every run by design. They are recorded
+# unedited on every run and integrity-pinned by the snapshot manifest
+# (outputs/SNAPSHOT-SHA256SUMS), which is verified against the
+# committed files in step 1 below and is NEVER byte-compared against
+# another run's snapshot manifest. scripts/clean_reproduce.sh checks
+# their structure (same operations, same sample counts) instead. The
+# deterministic facts derived from the benchmarks (sizes, timings
+# structure, edge-case outcomes) live in
+# outputs/results.json, which IS byte-compared. See MANIFESTS.md.
+#
+# NOTE: this file is staged in the pack and added to the repository via
+# the web interface (the API cannot write workflow files); it is not
+# created by automation here.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  reproduce:
+    # Pinned to 24.04, not ubuntu-latest: as of 2 Dec 2026 the
+    # ubuntu-latest image is 26.04, for which setup-python has no
+    # CPython 3.12.3 build ("Version 3.12.3 was not found ... for
+    # Ubuntu 26.04", run #14). Ubuntu 24.04 ships CPython 3.12.3 as
+    # its system Python, so the exact pinned version resolves there.
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the pack (fresh clone)
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          # Pinned exactly: the committed results were measured under
+          # CPython 3.12.3 (see outputs/provenance.json); a looser
+          # "3.12" would let the runner's minor version drift from the
+          # recorded environment.
+          python-version: "3.12.3"
+
+      - name: Verify committed manifests BEFORE any regeneration
+        run: sh scripts/verify_digests.sh
+
+      - name: Check claim-index pointers resolve (committed snapshot)
+        run: python3 scripts/check_claims.py
+
+      - name: Check committed narrative vs committed timings
+        run: python3 scripts/check_narrative.py
+
+      - name: Save committed deterministic outputs and manifests
+        run: |
+          mkdir -p /tmp/committed-baseline/outputs
+          cp outputs/results.json outputs/sizes_table.txt outputs/kat_selftest.log /tmp/committed-baseline/outputs/
+          cp SHA256SUMS /tmp/committed-baseline/SHA256SUMS
+          cp outputs/SHA256SUMS /tmp/committed-baseline/outputs/SHA256SUMS
+
+      - name: Run the full pipeline (KATs + benchmarks + manifests + mutation tests + narrative re-sync + checks)
+        run: bash scripts/run_all.sh
+
+      - name: Check narrative vs REGENERATED timings (post-pipeline gate)
+        # run_all.sh already runs these as its final step; this
+        # explicit step makes the gate visible and proves the shipped
+        # snapshot is consistent after regeneration, not just before it.
+        run: |
+          python3 scripts/check_claims.py
+          python3 scripts/check_narrative.py
+
+      - name: Compare regenerated deterministic outputs and manifests against committed originals
+        run: |
+          cmp /tmp/committed-baseline/outputs/results.json outputs/results.json
+          cmp /tmp/committed-baseline/outputs/sizes_table.txt outputs/sizes_table.txt
+          cmp /tmp/committed-baseline/outputs/kat_selftest.log outputs/kat_selftest.log
+          cmp /tmp/committed-baseline/SHA256SUMS SHA256SUMS
+          cmp /tmp/committed-baseline/outputs/SHA256SUMS outputs/SHA256SUMS
+
+      - name: Verify all three manifests (regenerated)
+        run: sh scripts/verify_digests.sh
+
+      - name: Mutation tests (broken parameters must fail the checks)
+        run: python3 scripts/mutation_tests.py
+
+      - name: Clean-room reproduction (fresh copy + .git-present manifest check)
+        run: bash scripts/clean_reproduce.sh
+
+      - name: Show the benchmark log
+        if: always()
+        run: cat outputs/benchmark.log
